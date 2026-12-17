@@ -1,11 +1,22 @@
 # TommyTone
 
-A tonewheel organ as one VST3 plug-in for Windows 11: 91 wheels, drawbars for two manuals and pedals, percussion, vibrato and chorus,
-overdrive, rotary speaker. Also two combo organs in the manner of Vox and Farfisa and a theatre organ, on the same keys and drawbars. A fork of [setBfree](https://github.com/pantherb/setBfree) with the panel of the other Tommy
-instruments (`../../common`). AGPL-3.0-or-later as a whole.
+Organs as one VST3 instrument for Windows 11, with drawbars for two manuals and pedals, percussion, vibrato and chorus, overdrive and a rotary
+speaker. A fork of [setBfree](https://github.com/pantherb/setBfree), AGPL-3.0-or-later as a whole.
 
-**The rotary speaker is part of every preset:** model (LazyWheel with a tight bass, setBfree with all of it, Calf milder), speed, and the cabinet's own
-valve amplifier. It is the code of TommyLeslie (`../../effects/TommyLeslie`), which must lie there to build.
+- **Tonewheel Organ**, 91 wheels, also as **Restored** and **Worn**.
+- **Combo Organ V** and **Combo Organ F**, in the manner of Vox and Farfisa, and a **Theatre Organ**. They use the same keys and drawbars; their sound
+  is an approximation, not measured on an instrument.
+
+**The rotary speaker is part of every preset:** on or off, model (LazyWheel with a tight bass, setBfree with all of it, Calf milder), speed,
+separate times for speeding up and slowing down, and the cabinet's own valve amplifier. TommyLeslie is the same speaker as an effect.
+
+## Installing
+
+The plug-in is the folder `TommyTone.vst3` (7 MB), with everything inside: no runtime, sample library or other file is needed.
+`build.ps1 <folder> -Install` copies it to `%LOCALAPPDATA%\Programs\Common\VST3`. For another PC, copy the whole folder to the same place there,
+not only the file of the same name inside it.
+
+## Playing
 
 | MIDI | |
 |---|---|
@@ -16,17 +27,26 @@ valve amplifier. It is the code of TommyLeslie (`../../effects/TommyLeslie`), wh
 | CC1 | rotary speaker: below 64 slow, from 64 fast |
 | CC11 | swell pedal |
 
-The same as IK's B-3X for channels and CC1, so a song made for it plays here unchanged.
+Channels and CC1 are the same as in IK's B-3X, so a song made for it plays here unchanged.
+
+Every control can be learned to a MIDI controller: right-click it. The panel has presets, reverb and an effect chain.
+
+**Factory presets (23), with their MIDI program numbers from 0:** 0 Ballad, 1 Jazz Trio, 2 Jazz Comping, 3 Gospel Shout, 4 Gospel Soft, 5 Rock, 6 Rock Full, 7 Pop Pad, 8 Reggae Bubble, 9 Soul, 10 Theatre, 11 Church (no rotor), 12 All Bars Out, 13 Whiter Bars, 14 Curved Bars, 15 Jazz Percussion, 16 Combo Vox, 17 Combo Vox Vibrato, 18 Combo Farfisa, 19 Organ A Go Go, 20 Theatre Tibia, 21 Theatre Full, 22 Theatre Soft.
+
+A program change loads one only when the parameter **MIDI Program Change** is on. It is off from the start and is found in the host's parameter list.
 
 Load: 2.2 to 2.8 % of one core (Ryzen 9 5950X, 48 kHz, blocks of 256, 2026-12-17).
 
 ## Building
 
-From `instruments/`, with what `common/README.md` lists:
+The folder belongs in `instruments/organ/`, beside `instruments/common`, which has the panel, the effects and the build script. From `instruments/`, with what
+`common/README.md` lists:
 
 ```
 pwsh -File common\build.ps1 organ\TommyTone -Test
 ```
 
-`engine/organ_engine.cpp` joins setBfree's code to the shell; `product/Product.cpp` is the panel and the registrations.
-Credits: `CREDITS.md`.
+The rotary speaker is TommyLeslie's code, so `instruments/effects/TommyLeslie` must be there too. `engine/organ_engine.cpp` joins setBfree's code
+to the shell; `product/Product.cpp` is the panel and the registrations.
+
+Open work: `TODO.md`. Tried and dropped: `TODONT.md`. Credits: `CREDITS.md`.
