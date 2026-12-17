@@ -201,3 +201,33 @@ TEST_CASE ("Levels of the registrations and of the overdrive", "[.levels]")
         WARN (names[k] << ": " << dB (four.rms) << " dB, peak " << dB (four.peak));
     }
 }
+
+TEST_CASE ("The combo organs have overtones of their own, the tonewheels do not", "[organ]")
+{
+    PluginProcessor plugin;
+    start (plugin, 48000.0);
+    REQUIRE (waitForInstrument (plugin));
+    auto overtones = [&] (const char* id) {
+        setParam (plugin, tw::ids::instrument, float (tw::instrumentIndex (id)));
+        REQUIRE (waitForInstrument (plugin));
+        clearDrawbars (plugin);
+        setParam (plugin, "rotary_on", 0.0f);
+        setParam (plugin, "vibrato_upper", 0.0f);
+        setParam (plugin, "upper_8", 8.0f);
+        render (plugin, 0.5, {});
+        render (plugin, 0.3, { { 0.0, juce::MidiMessage::noteOn (1, 57, juce::uint8 (100)) } });
+        const auto a = render (plugin, 1.0, {});
+        render (plugin, 0.5, { { 0.0, juce::MidiMessage::noteOff (1, 57) } });
+        std::array<double, 4> h {};
+        for (int n = 1; n <= 4; ++n)
+            h[size_t (n - 1)] = dB (goertzel (a.left, 48000.0, 220.0 * n));
+        WARN (id << ": " << dB (a.rms) << " dB rms; 2nd " << h[1] - h[0] << ", 3rd " << h[2] - h[0] << ", 4th " << h[3] - h[0] << " dB against the fundamental");
+        return h;
+    };
+    const auto wheel = overtones ("restored"), vox = overtones ("combo_vox"), farfisa = overtones ("combo_farfisa"), theatre = overtones ("theatre");
+    CHECK (wheel[2] - wheel[0] < -30.0);
+    CHECK (std::abs (vox[2] - vox[0] + 10.5) < 2.0); // 0.30
+    CHECK (vox[1] - vox[0] < -20.0);
+    CHECK (std::abs (farfisa[1] - farfisa[0] + 6.0) < 2.0); // 0.50
+    CHECK (theatre[2] - theatre[0] < -18.0);
+}

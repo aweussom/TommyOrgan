@@ -1,7 +1,7 @@
 # TommyTone
 
 A tonewheel organ as one VST3 plug-in for Windows 11: 91 wheels, drawbars for two manuals and pedals, percussion, vibrato and chorus,
-overdrive, rotary speaker. A fork of [setBfree](https://github.com/pantherb/setBfree) with the panel of the other Tommy
+overdrive, rotary speaker. Also two combo organs in the manner of Vox and Farfisa and a theatre organ, on the same keys and drawbars. A fork of [setBfree](https://github.com/pantherb/setBfree) with the panel of the other Tommy
 instruments (`../../common`). GPL-3.0-or-later as a whole.
 
 | MIDI | |

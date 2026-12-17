@@ -57,6 +57,19 @@ namespace
             return { { "osc.compartment-crosstalk", "0.001" }, { "osc.terminalstrip-crosstalk", "0.001" }, { "osc.wiring-crosstalk", "0.001" } };
         if (preset == "worn")
             return { { "osc.compartment-crosstalk", "0.04" }, { "osc.terminalstrip-crosstalk", "0.03" }, { "osc.wiring-crosstalk", "0.03" } };
+        // Transistor organs: the same keys and drawbars, but every oscillator carries overtones (the fundamental is 1, harmonic n as given)
+        // and nothing leaks. The spectra are our own approximations of a filtered square, a brighter saw and a stopped flute pipe, not
+        // measured on an instrument.
+        static const Config clean[] { { "osc.compartment-crosstalk", "0" }, { "osc.terminalstrip-crosstalk", "0" }, { "osc.wiring-crosstalk", "0" } };
+        std::vector<Config> c (std::begin (clean), std::end (clean));
+        auto harmonics = [&c] (std::initializer_list<Config> l) { c.insert (c.end(), l); return c; };
+        if (preset == "combo_vox")
+            return harmonics ({ { "osc.harmonic.2", "0.06" }, { "osc.harmonic.3", "0.30" }, { "osc.harmonic.4", "0.04" }, { "osc.harmonic.5", "0.15" }, { "osc.harmonic.7", "0.08" }, { "osc.harmonic.9", "0.04" }, { "osc.harmonic.11", "0.02" } });
+        if (preset == "combo_farfisa")
+            return harmonics ({ { "osc.harmonic.2", "0.50" }, { "osc.harmonic.3", "0.36" }, { "osc.harmonic.4", "0.27" }, { "osc.harmonic.5", "0.21" }, { "osc.harmonic.6", "0.16" }, { "osc.harmonic.7", "0.12" },
+                                  { "osc.harmonic.8", "0.09" }, { "osc.harmonic.9", "0.07" }, { "osc.harmonic.10", "0.05" }, { "osc.harmonic.11", "0.03" }, { "osc.harmonic.12", "0.02" } });
+        if (preset == "theatre")
+            return harmonics ({ { "osc.harmonic.2", "0.05" }, { "osc.harmonic.3", "0.08" } });
         return {};
     }
 
