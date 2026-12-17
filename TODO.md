@@ -1,6 +1,6 @@
 # Open
 
-- The user's ears on it: nothing has been listened to yet, only measured.
+- The user has heard six presets before and after the new rotary speaker and likes them now (2026-12-17). Next: blind against the B-3X.
 - Combo and theatre organs: the spectra are approximations, not measured on an instrument. Real ones have stops instead of nine drawbars, and the
   strings and trumpets of a theatre organ need brighter pipes than these.
 - The rotary speaker redone from the papers, and compared with the B-3X, if the ears ask for it.
