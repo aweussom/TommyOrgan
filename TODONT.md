@@ -25,3 +25,8 @@ The engine needs only a table of named functions: `engine/glue.c`.
 preset; TommyLeslie stays for everything else. One copy of the code, in TommyLeslie's folder.
 
 Build and shell: `../../common/TODONT.md`.
+
+## CC1 as on and off for the rotary speaker
+
+**Verdict: no, slow and fast with the switch at 64** (2026-12-17). Measured on IK's B-3X: 0 to 63 slow, 64 to 127 fast, never stopped, never off. The
+styles that send CC1 on an organ mostly sweep it through all values. Stop is on "Rotary Speed".
