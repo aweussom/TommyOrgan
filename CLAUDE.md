@@ -2,9 +2,7 @@
 
 A tonewheel organ (Hammond B-3 kind) with its effects: vibrato and chorus, overdrive
 and a rotary speaker, a fork of setBfree (2026-12-17, from `39a2106`; branch `tommy`, remote
-`upstream`). The work item is
-`T-002` in the main repo, another repository, under `brain/todo/`; that repo's `AGENTS.md` and
-doctrine apply here too. The sister project is `../../elpiano/TommyTines`.
+`upstream`). For the JJazzLab fork. The sister project is `../../elpiano/TommyTines`.
 
 ## Where things are
 
@@ -53,8 +51,7 @@ from the papers. setBfree is alive (last commit
 
 ## Why
 
-the host's organ today is IK Hammond B-3X: commercial, and it cannot be sent along
-with our own programs (main repo `TODO.md` item 53). An organ of our own could.
+A good organ that need not be bought: IK's B-3X is commercial and cannot be sent along with a free program.
 
 ## One look for all our instruments
 
@@ -157,8 +154,7 @@ Its effects, and where they fall short:
   was drawn by eye from a figure in Smith, Serafin, Abel and Berners (DAFx-02), and the
   comment says the author did not understand the figure. **This is the weakest part
   and the one most worth doing better,** from the two papers themselves.
-- **Reverb** is a small Schroeder design. the host's mixer already has reverb
-  buses; TommyTone needs none of its own.
+- **Reverb** is a small Schroeder design. The shell has its own reverb; setBfree's is out.
 
 ## What makes this easier than TommyTines
 
@@ -167,15 +163,13 @@ to get the notes right. What decides whether it sounds like a Hammond is the ord
 small things above (click, crosstalk, tapering, percussion, compression) and then the
 overdrive and rotary speaker, which make most of the character.
 
-The reference is the B-3X rendered through the host with any drawbars, its cabinet
-off and on (T-002 lists the renders).
+The reference is the B-3X with the same drawbars, its cabinet off and on.
 
 ## Working here
 
-- Measuring and fitting tools live in the main repo's `_bench/`; the user's ears decide.
+- The user's ears decide.
 - Keep the fork's history, licence and file headers; do not restyle upstream's files.
 - Every claim about how a real organ or speaker behaves carries its source: a service
   manual, a paper, a measurement of ours with its date, or `[GUESS]`.
 - MIDI as the B-3X takes it today, so a song file need not change: channel 1 upper
-  manual, 2 lower, 3 pedals, and the controller the main repo's `"leslie"` setting
-  sends for speaker speed.
+  manual, 2 lower, 3 pedals, and CC1 for the rotary speed.
