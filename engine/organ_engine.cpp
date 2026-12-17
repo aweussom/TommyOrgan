@@ -248,6 +248,8 @@ namespace
                 { "rotary_model", [] (E& e, int, float v) { e.rotary_.setModel (Rotary::Model (std::clamp (int (std::lround (v)), 0, 2))); } },
                 { "rotary_amp", [] (E& e, int, float v) { e.cabinetAmp_ = v > 0.5f; e.applyRotary(); } },
                 { "rotary_drive", [] (E& e, int, float v) { e.cabinetDrive_ = 0.01f * v; e.applyRotary(); } },
+                { "rotary_up", [] (E& e, int, float v) { e.rotary_.setSpeeds (1.0f, 1.0f, e.up_ = 0.01f * v, e.down_); } },
+                { "rotary_down", [] (E& e, int, float v) { e.rotary_.setSpeeds (1.0f, 1.0f, e.up_, e.down_ = 0.01f * v); } },
                 { "swell", [] (E& e, int, float v) { e.swellTarget_ = std::max (0.0001f * v * v, 0.01f); } },
             };
             for (const auto& [name, f] : all)
@@ -264,7 +266,7 @@ namespace
         static constexpr float kCabinetIn = 0.63f; // the level TommyLeslie's amplifier was voiced at: a full chord near -18 dB
         static constexpr float kFade = float (1.0 / (0.03 * 48000.0));
         bool rotaryOn_ = true, cabinetAmp_ = false;
-        float wet_ = 1.0f, hornDb_ = 0.0f, direct_ = 0.15f, cabinetDrive_ = 0.5f;
+        float wet_ = 1.0f, hornDb_ = 0.0f, direct_ = 0.15f, cabinetDrive_ = 0.5f, up_ = 1.0f, down_ = 1.0f;
         std::vector<Setter> set_;
         float tones_[kFragment] {}, amped_[kFragment] {}, outLeft_[kFragment] {}, outRight_[kFragment] {}, dry_[kFragment] {};
         int at_ = kFragment;

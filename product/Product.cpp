@@ -66,6 +66,8 @@ std::vector<Control> controls()
         choice ("rotary_model", "Rotary Model", "Model", "Which rotary speaker: LazyWheel has a tight bass, setBfree all of it, Calf is milder.", { "LazyWheel", "setBfree", "Calf" }, 0),
         toggle ("rotary_amp", "Rotary Amp", "Amp", "The cabinet's own valve amplifier, after the overdrive.", true),
         knob ("rotary_drive", "Rotary Amp Drive", "Amp Drive", "How hard the cabinet's valve amplifier is driven. The loudness stays.", 0, 100, 50, "%"),
+        knob ("rotary_up", "Rotary Speed Up Time", "Speed Up", "How long the rotors take to a faster speed, against the cabinet's own. The horn is always quicker than the drum.", 25, 400, 100, "%"),
+        knob ("rotary_down", "Rotary Slow Down Time", "Slow Down", "How long the rotors take to a slower speed or to a stop, against the cabinet's own.", 25, 400, 100, "%"),
     };
 }
 
@@ -162,7 +164,7 @@ const Product& product()
             { "Contacts", "key_click", "Click", "", nullptr, false, { { "key_click", "Click" } } },
             { "Overdrive", "drive_amount", "Amount", "", "drive_on", false, { { "drive_amount", "Amount" }, { "drive_character", "Character" } } },
             { "Rotary", "rotary_speed", "Speed", "", "rotary_on", false,
-                { { "rotary_model", "Model" }, { "rotary_speed", "Speed" }, { "rotary_amp", "Amp" }, { "rotary_drive", "Amp Drive" }, { "rotary_horn", "Horn" }, { "rotary_leak", "Direct" } } },
+                { { "rotary_model", "Model" }, { "rotary_speed", "Speed" }, { "rotary_up", "Speed Up" }, { "rotary_down", "Slow Down" }, { "rotary_amp", "Amp" }, { "rotary_drive", "Amp Drive" }, { "rotary_horn", "Horn" }, { "rotary_leak", "Direct" } } },
             reverbModule(),
         },
         {
