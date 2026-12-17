@@ -31,10 +31,9 @@ Build and shell: `../../common/TODONT.md`.
 **Verdict: no, slow and fast with the switch at 64** (2026-12-17). Measured on IK's B-3X: 0 to 63 slow, 64 to 127 fast, never stopped, never off. The
 styles that send CC1 on an organ mostly sweep it through all values. Stop is on "Rotary Speed".
 
-**Update 2026-12-17:** "Rotary Wheel" chooses: Switch as above (the default until the user has heard both), or Follow, every speed between slow and fast
-in even ratios. The user's idea: the Genos styles' sweeps (about 1 s, counted by the other session) look like a ramp drawn by hand. What the Genos itself
-does between 0 and 127 is not measured. At 0 and 127 the two are the same.
+## CC1 as every speed between slow and fast
 
-**Update 2026-12-17, later:** measured by the other session on two Genos voices (ClassicBars JS, JazzRotary JS; C4, 13 steps): CC1 does not change the
-rotor's speed there. It fades from a slow recording to a fast one, all slow up to 32, all fast from about 96, both heard between. So Switch is the right
-default for styles, and the rotor's own run-up does what the fade hides. Follow stays as an extra for playing by hand. Not measured: the other JS voices.
+**Verdict: built, tested and taken out the same day** (2026-12-17; the user: "keep it simple"). It worked, but no style needs it. The styles' sweeps of about
+1 s looked like a ramp drawn by hand; measured by the other session on two Genos voices (ClassicBars JS, JazzRotary JS; C4, 13 steps), CC1 does not change
+the rotor's speed there. It fades from a slow recording to a fast one: all slow up to 32, all fast from about 96. Switching at 64, with the rotor's own
+run-up, does what that fade hides. The code is in the history (`81db7e2`).

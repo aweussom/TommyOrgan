@@ -6,4 +6,3 @@
 - The rotary speaker redone from the papers, and compared with the B-3X, if the ears ask for it.
 - Vibrato: setBfree's is a moving delay; a real scanner also changes the tone.
 - The swell pedal only changes the level. A real one also keeps more bass and treble when closed.
-- "Rotary Wheel": the user chooses Switch or Follow as the default, by ear.

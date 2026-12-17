@@ -122,30 +122,6 @@ TEST_CASE ("CC1 switches the rotary speaker and the control follows", "[organ]")
     CHECK (speed->load() == 0.0f);
 }
 
-TEST_CASE ("CC1 can set every speed between slow and fast, and the switch on the panel still counts", "[organ]")
-{
-    PluginProcessor plugin;
-    start (plugin, 48000.0);
-    REQUIRE (waitForInstrument (plugin));
-    clearDrawbars (plugin);
-    setParam (plugin, "upper_4", 8.0f);
-    setParam (plugin, "vibrato_upper", 0.0f);
-    setParam (plugin, "rotary_wheel", 1.0f);
-    render (plugin, 0.1, { { 0.0, juce::MidiMessage::noteOn (1, 72, juce::uint8 (100)) } });
-    auto swing = [&] { render (plugin, 12.0, {}); return swingRate (render (plugin, 6.0, {}), 48000.0, 0.4, 16.0); };
-    auto turn = [&] (int value) { render (plugin, 0.1, { { 0.0, juce::MidiMessage::controllerEvent (1, 1, value) } }); return swing(); };
-    const double slow = turn (0), middle = turn (64), fast = turn (127);
-    WARN ("swings at " << slow << ", " << middle << ", " << fast << " Hz");
-    CHECK (middle > 1.5 * slow);
-    CHECK (fast > 1.5 * middle);
-    plugin.dispatchMidi();
-    CHECK (plugin.state().getRawParameterValue ("rotary_sweep")->load() == 100.0f);
-    CHECK (plugin.state().getRawParameterValue ("rotary_speed")->load() == 1.0f);
-    CHECK (std::abs (swing() - fast) < 0.3); // the parameters caught up and changed nothing
-    setParam (plugin, "rotary_speed", 0.0f);
-    CHECK (std::abs (swing() - slow) < 0.3);
-}
-
 TEST_CASE ("CC11 is the swell", "[organ]")
 {
     PluginProcessor plugin;

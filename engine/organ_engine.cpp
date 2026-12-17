@@ -189,15 +189,6 @@ namespace
         }
 
         static Rotary::Model modelOf (const Setup& setup) { return Rotary::Model (std::clamp (int (std::lround (setup.value ("rotary_model"))), 0, 2)); }
-        // The wheel moves the switch and the sweep. Where the two disagree, the switch was moved by hand since, and it counts:
-        // so the result does not depend on the order the controls arrive in, or on the engine having been built anew.
-        void applySpeed()
-        {
-            if (follow_ && speed_ != Rotary::Stop && (sweep_ >= 0.5f) == (speed_ == Rotary::Fast))
-                rotary_.setSpeedBetween (sweep_);
-            else
-                rotary_.setSpeed (speed_);
-        }
         void applyRotary()
         {
             rotary_.setAmp (cabinetAmp_, cabinetDrive_);
@@ -251,7 +242,7 @@ namespace
                      e.applyDrive();
                  } },
                 { "rotary_on", [] (E& e, int, float v) { e.rotaryOn_ = v > 0.5f; } },
-                { "rotary_speed", [] (E& e, int, float v) { e.speed_ = Rotary::Speed (std::clamp (int (std::lround (v)), 0, 2)); e.applySpeed(); } },
+                { "rotary_speed", [] (E& e, int, float v) { e.rotary_.setSpeed (Rotary::Speed (std::clamp (int (std::lround (v)), 0, 2))); } },
                 { "rotary_horn", [] (E& e, int, float v) { e.hornDb_ = v; e.applyRotary(); } },
                 { "rotary_leak", [] (E& e, int, float v) { e.direct_ = 0.01f * v; e.applyRotary(); } },
                 { "rotary_model", [] (E& e, int, float v) { e.rotary_.setModel (Rotary::Model (std::clamp (int (std::lround (v)), 0, 2))); } },
@@ -259,8 +250,6 @@ namespace
                 { "rotary_drive", [] (E& e, int, float v) { e.cabinetDrive_ = 0.01f * v; e.applyRotary(); } },
                 { "rotary_up", [] (E& e, int, float v) { e.rotary_.setSpeeds (1.0f, 1.0f, e.up_ = 0.01f * v, e.down_); } },
                 { "rotary_down", [] (E& e, int, float v) { e.rotary_.setSpeeds (1.0f, 1.0f, e.up_, e.down_ = 0.01f * v); } },
-                { "rotary_wheel", [] (E& e, int, float v) { e.follow_ = v > 0.5f; e.applySpeed(); } },
-                { "rotary_sweep", [] (E& e, int, float v) { e.sweep_ = 0.01f * v; e.applySpeed(); } },
                 { "swell", [] (E& e, int, float v) { e.swellTarget_ = std::max (0.0001f * v * v, 0.01f); } },
             };
             for (const auto& [name, f] : all)
@@ -276,9 +265,7 @@ namespace
         Rotary rotary_;
         static constexpr float kCabinetIn = 0.63f; // the level TommyLeslie's amplifier was voiced at: a full chord near -18 dB
         static constexpr float kFade = float (1.0 / (0.03 * 48000.0));
-        bool rotaryOn_ = true, cabinetAmp_ = false, follow_ = false;
-        Rotary::Speed speed_ = Rotary::Slow;
-        float sweep_ = 0.0f;
+        bool rotaryOn_ = true, cabinetAmp_ = false;
         float wet_ = 1.0f, hornDb_ = 0.0f, direct_ = 0.15f, cabinetDrive_ = 0.5f, up_ = 1.0f, down_ = 1.0f;
         std::vector<Setter> set_;
         float tones_[kFragment] {}, amped_[kFragment] {}, outLeft_[kFragment] {}, outRight_[kFragment] {}, dry_[kFragment] {};

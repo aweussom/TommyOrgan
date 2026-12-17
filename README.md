@@ -13,7 +13,7 @@ valve amplifier. It is the code of TommyLeslie (`../../effects/TommyLeslie`), wh
 | Channel 2 | lower manual, C2-C7 |
 | Channel 3 | pedals, from C1 (24) |
 | any other channel | upper manual |
-| CC1 | rotary speaker: below 64 slow, from 64 fast; with "Rotary Wheel" on Follow every speed between them |
+| CC1 | rotary speaker: below 64 slow, from 64 fast |
 | CC11 | swell pedal |
 
 The same as IK's B-3X for channels and CC1, so a song made for it plays here unchanged.
