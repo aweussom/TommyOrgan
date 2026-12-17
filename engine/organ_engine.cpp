@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-// organ_engine.cpp - setBfree's tone generator, preamp and rotary speaker behind the shell's SoundEngine
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// organ_engine.cpp - setBfree's tone generator, preamp and TommyLeslie's rotary speaker behind the shell's SoundEngine
 //
 // The engine computes fragments of 128 samples at 48 kHz: its sample rate is one global of the process, so it is never changed and
 // the shell's resampler does the rest. A key takes effect at the next fragment (at most 2.7 ms), as in setBfree.
@@ -10,7 +10,6 @@ extern "C" {
 #include "src/tonegen.h"
 #include "src/vibrato.h"
 #include "b_overdrive/overdrive.h"
-#include "b_whirl/whirl.h"
 
 int oscConfig (struct b_tonegen* t, ConfigContext* cfg);
 void initToneGenerator (struct b_tonegen* t, void* m);
@@ -29,9 +28,8 @@ void setPercussionFirst (struct b_tonegen* t, int isFirst);
 void setEnvAttackClickLevel (struct b_tonegen* t, double u);
 void setEnvReleaseClickLevel (struct b_tonegen* t, double u);
 void callMIDIControlFunction (void* m, const char* cfname, unsigned char val);
-void fsetHornMicWidth (void* d, const float hw);
-void fsetDrumMicWidth (void* d, const float dw);
 }
+#include <Rotary.h>
 
 #include <algorithm>
 #include <cmath>
@@ -77,7 +75,7 @@ namespace
     {
     public:
         explicit OrganEngine (const Setup& setup)
-            : gain_ (float (std::pow (10.0, setup.trimDb / 20.0))), functions_ (tommyAllocFunctions()), tone_ (allocTonegen()), amp_ (allocPreamp()), rotor_ (allocWhirl())
+            : gain_ (float (std::pow (10.0, setup.trimDb / 20.0))), functions_ (tommyAllocFunctions()), tone_ (allocTonegen()), amp_ (allocPreamp())
         {
             for (const auto& [name, value] : configOf (setup.preset))
             {
@@ -87,7 +85,8 @@ namespace
             initToneGenerator (tone_, functions_);
             initVibrato (tone_, functions_);
             initPreamp (amp_, functions_);
-            initWhirl (rotor_, functions_, 48000.0);
+            rotary_.prepare (48000.0, Rotary::Slow, modelOf (setup), functions_);
+            rotary_.setMicrophones (42.0f, 1.0f);
             tone_->swellPedalGain = tone_->outputLevelTrim; // the swell is ours: a ramp per sample instead of a step per fragment
             for (const auto& [id, value] : setup.controls)
             {
@@ -95,10 +94,11 @@ namespace
                 setControl (int (set_.size()) - 1, value);
             }
             swell_ = swellTarget_;
+            wet_ = rotaryOn_ ? 1.0f : 0.0f;
+            applyRotary();
         }
         ~OrganEngine() override
         {
-            freeWhirl (rotor_);
             freePreamp (amp_);
             freeToneGenerator (tone_);
             tommyFreeFunctions (functions_);
@@ -176,13 +176,23 @@ namespace
                 x *= swell_;
             }
             preamp (amp_, tones_, amped_, kFragment);
-            whirlProc3 (rotor_, amped_, outLeft_, outRight_, drumLeft_, drumRight_, kFragment);
+            for (int i = 0; i < kFragment; ++i)
+                dry_[i] = amped_[i] *= driveLevel_ * kCabinetIn; // the cabinet's own amplifier follows the level
+            rotary_.process (amped_, outLeft_, outRight_, kFragment);
             for (int i = 0; i < kFragment; ++i)
             {
-                outLeft_[i] *= gain_ * driveLevel_;
-                outRight_[i] *= gain_ * driveLevel_;
+                wet_ += std::clamp ((rotaryOn_ ? 1.0f : 0.0f) - wet_, -kFade, kFade);
+                outLeft_[i] = gain_ / kCabinetIn * (dry_[i] + wet_ * (outLeft_[i] - dry_[i]));
+                outRight_[i] = gain_ / kCabinetIn * (dry_[i] + wet_ * (outRight_[i] - dry_[i]));
             }
             at_ = 0;
+        }
+
+        static Rotary::Model modelOf (const Setup& setup) { return Rotary::Model (std::clamp (int (std::lround (setup.value ("rotary_model"))), 0, 2)); }
+        void applyRotary()
+        {
+            rotary_.setAmp (cabinetAmp_, cabinetDrive_);
+            rotary_.setBalance (hornDb_, direct_);
         }
 
         void applyDrive()
@@ -231,16 +241,13 @@ namespace
                      e.character_ = 0.01f * v;
                      e.applyDrive();
                  } },
-                { "rotary_on", [] (E& e, int, float v) { e.rotor_->bypass = v > 0.5f ? 0 : 1; } },
-                { "rotary_speed", [] (E& e, int, float v) { const int s = int (std::lround (v)); setRevSelect (e.rotor_, s == 0 ? WHIRL_SLOW : s == 1 ? WHIRL_FAST : WHIRL_STOP); } },
-                { "rotary_horn", [] (E& e, int, float v) {
-                     e.rotor_->hornLevel = 0.7f * std::pow (10.0f, 0.05f * v);
-                     e.rotor_->leakage = e.rotor_->leakLevel * e.rotor_->hornLevel;
-                 } },
-                { "rotary_leak", [] (E& e, int, float v) {
-                     e.rotor_->leakLevel = 0.01f * v;
-                     e.rotor_->leakage = e.rotor_->leakLevel * e.rotor_->hornLevel;
-                 } },
+                { "rotary_on", [] (E& e, int, float v) { e.rotaryOn_ = v > 0.5f; } },
+                { "rotary_speed", [] (E& e, int, float v) { e.rotary_.setSpeed (Rotary::Speed (std::clamp (int (std::lround (v)), 0, 2))); } },
+                { "rotary_horn", [] (E& e, int, float v) { e.hornDb_ = v; e.applyRotary(); } },
+                { "rotary_leak", [] (E& e, int, float v) { e.direct_ = 0.01f * v; e.applyRotary(); } },
+                { "rotary_model", [] (E& e, int, float v) { e.rotary_.setModel (Rotary::Model (std::clamp (int (std::lround (v)), 0, 2))); } },
+                { "rotary_amp", [] (E& e, int, float v) { e.cabinetAmp_ = v > 0.5f; e.applyRotary(); } },
+                { "rotary_drive", [] (E& e, int, float v) { e.cabinetDrive_ = 0.01f * v; e.applyRotary(); } },
                 { "swell", [] (E& e, int, float v) { e.swellTarget_ = std::max (0.0001f * v * v, 0.01f); } },
             };
             for (const auto& [name, f] : all)
@@ -253,9 +260,13 @@ namespace
         void* functions_;
         struct b_tonegen* tone_;
         void* amp_;
-        struct b_whirl* rotor_;
+        Rotary rotary_;
+        static constexpr float kCabinetIn = 0.63f; // the level TommyLeslie's amplifier was voiced at: a full chord near -18 dB
+        static constexpr float kFade = float (1.0 / (0.03 * 48000.0));
+        bool rotaryOn_ = true, cabinetAmp_ = false;
+        float wet_ = 1.0f, hornDb_ = 0.0f, direct_ = 0.15f, cabinetDrive_ = 0.5f;
         std::vector<Setter> set_;
-        float tones_[kFragment] {}, amped_[kFragment] {}, outLeft_[kFragment] {}, outRight_[kFragment] {}, drumLeft_[kFragment] {}, drumRight_[kFragment] {};
+        float tones_[kFragment] {}, amped_[kFragment] {}, outLeft_[kFragment] {}, outRight_[kFragment] {}, dry_[kFragment] {};
         int at_ = kFragment;
         float swell_ = 1.0f, swellTarget_ = 1.0f, drive_ = 0.62f, character_ = 0.0f, driveLevel_ = 1.0f;
         bool driveOn_ = false;

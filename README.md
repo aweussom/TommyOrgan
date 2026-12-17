@@ -2,7 +2,10 @@
 
 A tonewheel organ as one VST3 plug-in for Windows 11: 91 wheels, drawbars for two manuals and pedals, percussion, vibrato and chorus,
 overdrive, rotary speaker. Also two combo organs in the manner of Vox and Farfisa and a theatre organ, on the same keys and drawbars. A fork of [setBfree](https://github.com/pantherb/setBfree) with the panel of the other Tommy
-instruments (`../../common`). GPL-3.0-or-later as a whole.
+instruments (`../../common`). AGPL-3.0-or-later as a whole.
+
+**The rotary speaker is part of every preset:** model (LazyWheel with a tight bass, setBfree with all of it, Calf milder), speed, and the cabinet's own
+valve amplifier. It is the code of TommyLeslie (`../../effects/TommyLeslie`), which must lie there to build.
 
 | MIDI | |
 |---|---|
@@ -15,7 +18,7 @@ instruments (`../../common`). GPL-3.0-or-later as a whole.
 
 The same as IK's B-3X for channels and CC1, so a song made for it plays here unchanged.
 
-Load: about 1 % of one core (Ryzen 9 5950X, 48 kHz, blocks of 256, 2026-12-17).
+Load: 2.2 to 2.8 % of one core (Ryzen 9 5950X, 48 kHz, blocks of 256, 2026-12-17).
 
 ## Building
 

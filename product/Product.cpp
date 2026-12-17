@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Product.cpp - TommyTone: a tonewheel organ with vibrato, percussion, overdrive and a rotary speaker
 #include <Parameters.h>
 
@@ -63,6 +63,9 @@ std::vector<Control> controls()
         knob ("rotary_horn", "Rotary Horn", "Horn", "Level of the treble horn against the bass drum.", -12, 6, 0, "dB", 1),
         knob ("rotary_leak", "Rotary Direct", "Direct", "How much of the sound leaves the cabinet without passing the rotors.", 0, 60, 15, "%"),
         knob ("swell", "Swell", "Swell", "The swell pedal. CC11 moves it.", 0, 100, 100, "%"),
+        choice ("rotary_model", "Rotary Model", "Model", "Which rotary speaker: LazyWheel has a tight bass, setBfree all of it, Calf is milder.", { "LazyWheel", "setBfree", "Calf" }, 0),
+        toggle ("rotary_amp", "Rotary Amp", "Amp", "The cabinet's own valve amplifier, after the overdrive.", true),
+        knob ("rotary_drive", "Rotary Amp Drive", "Amp Drive", "How hard the cabinet's valve amplifier is driven. The loudness stays.", 0, 100, 50, "%"),
     };
 }
 
@@ -85,22 +88,22 @@ FactoryPreset registration (const char* name, const char* upper, const char* low
 
 std::vector<FactoryPreset> presets()
 {
-    constexpr float on = 1, fast = 1, third = 1, second = 0, soft = 1, normal = 0, c3 = 5, v3 = 4, v2 = 2, c1 = 1;
+    constexpr float on = 1, fast = 1, third = 1, second = 0, soft = 1, normal = 0, c3 = 5, v3 = 4, v2 = 2, c1 = 1, full = 1; // full: setBfree's rotors, with all of the bass
     return {
         registration ("Ballad", "888000000", "008600000", 8, 5, { { "vibrato_mode", c3 }, { "vibrato_upper", on } }),
         registration ("Jazz Trio", "888000000", "008800000", 8, 4, { { "percussion_on", on }, { "percussion_harmonic", third }, { "percussion_volume", soft }, { "vibrato_upper", on }, { "vibrato_mode", c3 } }),
         registration ("Jazz Comping", "838000000", "848000000", 8, 3, { { "vibrato_upper", 0 }, { "percussion_on", on }, { "percussion_harmonic", second } }),
-        registration ("Gospel Shout", "888888888", "888800000", 8, 8, { { "vibrato_upper", 0 }, { "rotary_speed", fast }, { "drive_on", on }, { "drive_amount", 35 } }),
-        registration ("Gospel Soft", "808000008", "008400000", 8, 3, { { "vibrato_upper", on }, { "vibrato_mode", c3 } }),
-        registration ("Rock", "888600000", "868600000", 8, 6, { { "vibrato_upper", 0 }, { "drive_on", on }, { "drive_amount", 60 } }),
-        registration ("Rock Full", "888888888", "888888000", 8, 8, { { "vibrato_upper", 0 }, { "rotary_speed", fast }, { "drive_on", on }, { "drive_amount", 70 } }, "worn"),
-        registration ("Pop Pad", "006800400", "006600000", 6, 3, { { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", c1 } }, "restored"),
+        registration ("Gospel Shout", "888888888", "888800000", 8, 8, { { ids::volume, 4 }, { "rotary_drive", 75 }, { "vibrato_upper", 0 }, { "rotary_speed", fast }, { "drive_on", on }, { "drive_amount", 35 } }),
+        registration ("Gospel Soft", "808000008", "008400000", 8, 3, { { "rotary_drive", 35 }, { "vibrato_upper", on }, { "vibrato_mode", c3 } }),
+        registration ("Rock", "888600000", "868600000", 8, 6, { { "rotary_drive", 70 }, { "vibrato_upper", 0 }, { "drive_on", on }, { "drive_amount", 60 } }),
+        registration ("Rock Full", "888888888", "888888000", 8, 8, { { ids::volume, 3.5f }, { "rotary_drive", 75 }, { "vibrato_upper", 0 }, { "rotary_speed", fast }, { "drive_on", on }, { "drive_amount", 70 } }, "worn"),
+        registration ("Pop Pad", "006800400", "006600000", 6, 3, { { "rotary_drive", 35 }, { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", c1 } }, "restored"),
         registration ("Reggae Bubble", "888000000", "888000000", 8, 0, { { "vibrato_upper", 0 }, { "percussion_on", on }, { "percussion_harmonic", second }, { "percussion_volume", normal }, { "key_click", 80 } }),
-        registration ("Soul", "888800000", "008800000", 8, 5, { { "vibrato_upper", 0 }, { "drive_on", on }, { "drive_amount", 25 } }),
-        registration ("Theatre", "808808008", "006604000", 8, 5, { { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v3 } }, "restored"),
+        registration ("Soul", "888800000", "008800000", 8, 5, { { "rotary_drive", 60 }, { "vibrato_upper", 0 }, { "drive_on", on }, { "drive_amount", 25 } }),
+        registration ("Theatre", "808808008", "006604000", 8, 5, { { "rotary_model", full }, { "rotary_amp", 0 }, { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v3 } }, "restored"),
         registration ("Church, no rotor", "006876540", "004543220", 8, 6, { { "vibrato_upper", 0 }, { "rotary_on", 0 }, { "key_click", 10 }, { "reverb_on", on }, { "reverb_mix", 35 } }, "restored"),
         // 2026-12-17: after the organ voices the Genos styles use most; the drawbars are our reading of the names, not measured
-        registration ("All Bars Out", "888888888", "888888888", 8, 8, { { "vibrato_upper", 0 } }),
+        registration ("All Bars Out", "888888888", "888888888", 8, 8, { { ids::volume, 2 }, { "vibrato_upper", 0 } }),
         registration ("Whiter Bars", "688600000", "668600000", 8, 5, { { "vibrato_upper", 0 }, { "percussion_on", on }, { "percussion_harmonic", second }, { "percussion_volume", soft } }),
         registration ("Curved Bars", "886545688", "886540000", 8, 5, { { "vibrato_upper", 0 } }),
         registration ("Jazz Percussion", "888000000", "808000000", 8, 4, { { "vibrato_upper", 0 }, { "percussion_on", on }, { "percussion_harmonic", third } }),
@@ -109,9 +112,9 @@ std::vector<FactoryPreset> presets()
         registration ("Combo Vox Vibrato", "808806000", "008800000", 8, 5, { { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v2 }, { "rotary_on", 0 }, { "key_click", 20 } }, "combo_vox"),
         registration ("Combo Farfisa", "608800000", "008600000", 8, 6, { { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v2 }, { "rotary_on", 0 }, { "key_click", 20 } }, "combo_farfisa"),
         registration ("Organ A Go Go", "008806000", "008800000", 8, 6, { { "vibrato_upper", on }, { "vibrato_mode", v2 }, { "rotary_on", 0 }, { "key_click", 25 }, { "drive_on", on }, { "drive_amount", 30 } }, "combo_farfisa"),
-        registration ("Theatre Tibia", "608600000", "008400000", 8, 4, { { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v3 }, { "rotary_speed", fast }, { "key_click", 0 }, { "reverb_on", on }, { "reverb_mix", 25 } }, "theatre"),
-        registration ("Theatre Full", "808806406", "008804000", 8, 6, { { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v3 }, { "rotary_speed", fast }, { "key_click", 0 }, { "reverb_on", on }, { "reverb_mix", 25 } }, "theatre"),
-        registration ("Theatre Soft", "004600000", "006400000", 6, 2, { { ids::volume, 4 }, { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v3 }, { "rotary_speed", fast }, { "key_click", 0 }, { "reverb_on", on }, { "reverb_mix", 30 } }, "theatre"),
+        registration ("Theatre Tibia", "608600000", "008400000", 8, 4, { { "rotary_model", full }, { "rotary_amp", 0 }, { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v3 }, { "rotary_speed", fast }, { "key_click", 0 }, { "reverb_on", on }, { "reverb_mix", 25 } }, "theatre"),
+        registration ("Theatre Full", "808806406", "008804000", 8, 6, { { "rotary_model", full }, { "rotary_amp", 0 }, { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v3 }, { "rotary_speed", fast }, { "key_click", 0 }, { "reverb_on", on }, { "reverb_mix", 25 } }, "theatre"),
+        registration ("Theatre Soft", "004600000", "006400000", 6, 2, { { "rotary_model", full }, { "rotary_amp", 0 }, { ids::volume, 4 }, { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v3 }, { "rotary_speed", fast }, { "key_click", 0 }, { "reverb_on", on }, { "reverb_mix", 30 } }, "theatre"),
     };
 }
 } // namespace
@@ -122,7 +125,8 @@ const Product& product()
         "TommyTone", "TOMMYTONE", "TONEWHEEL ORGAN", "91 wheels. Two rotors.",
         "A tonewheel organ with vibrato, percussion, overdrive and a rotary speaker. MIDI channel 1 is the upper manual, 2 the lower, "
         "3 the pedals; CC1 switches the rotary speaker, CC11 is the swell.",
-        { "Sound engine: setBfree by Fredrik Kilander, Robin Gareus and Will Panther, with Ken Restivo (GPL-2.0-or-later)." },
+        { "Sound engine: setBfree by Fredrik Kilander, Robin Gareus and Will Panther, with Ken Restivo (GPL-2.0-or-later).",
+            "Rotary speaker: setBfree\xe2\x80\x99s as changed by Stephan Schmitt in LazyWheel, with LazyWheel\xe2\x80\x99s amplifier (AGPL-3.0-or-later), and Calf\xe2\x80\x99s (LGPL-2.1-or-later)." },
         { { "setBfree", "https://github.com/pantherb/setBfree" } },
 
         "DRAWBARS", "Channel 1 upper, 2 lower, 3 pedals", "Reset drawbars",
@@ -158,7 +162,7 @@ const Product& product()
             { "Contacts", "key_click", "Click", "", nullptr, false, { { "key_click", "Click" } } },
             { "Overdrive", "drive_amount", "Amount", "", "drive_on", false, { { "drive_amount", "Amount" }, { "drive_character", "Character" } } },
             { "Rotary", "rotary_speed", "Speed", "", "rotary_on", false,
-                { { "rotary_speed", "Speed" }, { "rotary_horn", "Horn" }, { "rotary_leak", "Direct" } } },
+                { { "rotary_model", "Model" }, { "rotary_speed", "Speed" }, { "rotary_amp", "Amp" }, { "rotary_drive", "Amp Drive" }, { "rotary_horn", "Horn" }, { "rotary_leak", "Direct" } } },
             reverbModule(),
         },
         {

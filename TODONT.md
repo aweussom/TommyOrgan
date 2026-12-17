@@ -19,4 +19,9 @@ The engine needs only a table of named functions: `engine/glue.c`.
 
 **Verdict: no.** setBfree's own setting is 0 %. At 25 % a chord came out 17 dB quieter than at 0 %.
 
+## The rotary speaker only as a plug-in of its own
+
+**Verdict: no** (the user, 2026-12-17): the Leslie is an important part of the presets. The models and the cabinet's amplifier are in TommyTone, set per
+preset; TommyLeslie stays for everything else. One copy of the code, in TommyLeslie's folder.
+
 Build and shell: `../../common/TODONT.md`.

@@ -231,3 +231,38 @@ TEST_CASE ("The combo organs have overtones of their own, the tonewheels do not"
     CHECK (std::abs (farfisa[1] - farfisa[0] + 6.0) < 2.0); // 0.50
     CHECK (theatre[2] - theatre[0] < -18.0);
 }
+
+TEST_CASE ("The models of the rotary speaker: equally loud, changed without a click, switched off it is dry", "[organ]")
+{
+    PluginProcessor plugin;
+    start (plugin, 48000.0);
+    REQUIRE (waitForInstrument (plugin));
+    clearDrawbars (plugin);
+    setParam (plugin, "upper_8", 8.0f);
+    setParam (plugin, "vibrato_upper", 0.0f);
+    render (plugin, 0.5, {});
+    std::vector<Event> chord;
+    for (const int n : { 60, 64, 67 })
+        chord.push_back ({ 0.0, juce::MidiMessage::noteOn (1, n, juce::uint8 (100)) });
+    render (plugin, 2.0, chord);
+    auto bend = [] (const Audio& a) {
+        double m = 0;
+        for (size_t i = 2; i < a.left.size(); ++i)
+            m = std::max (m, std::abs (double (a.left[i]) - 2 * a.left[i - 1] + a.left[i - 2]));
+        return m;
+    };
+    const auto first = render (plugin, 3.0, {});
+    double most = bend (first);
+    for (const auto& [id, v] : std::vector<std::pair<const char*, float>> { { "rotary_model", 1.0f }, { "rotary_model", 2.0f }, { "rotary_amp", 0.0f }, { "rotary_model", 0.0f }, { "rotary_on", 0.0f } })
+    {
+        setParam (plugin, id, v);
+        const auto change = render (plugin, 0.3, {}), after = render (plugin, 3.0, {});
+        WARN (id << " " << v << ": " << dB (after.rms) - dB (first.rms) << " dB; bend " << bend (change) << ", steady " << bend (after) << ", before " << most);
+        CHECK (std::abs (dB (after.rms) - dB (first.rms)) < 4.0);
+        CHECK (bend (change) < 2.0 * std::max (most, bend (after)));
+        most = bend (after);
+    }
+    const auto dry = render (plugin, 0.5, {});
+    for (size_t i = 0; i < dry.left.size(); i += 97)
+        CHECK (dry.left[i] == dry.right[i]);
+}
