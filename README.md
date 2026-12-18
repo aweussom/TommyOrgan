@@ -1,5 +1,10 @@
 # TommyOrgan
 
+**[Download TommyOrgan for Windows (TommyOrgan-Setup.exe, 5 MB)](https://github.com/aweussom/TommyOrgan/releases/latest/download/TommyOrgan-Setup.exe)**,
+or [all the Tommy instruments at once](https://github.com/aweussom/TommyCommon/releases/latest/download/TommyInstruments-Setup.exe) (a small installer that lets you tick the ones you want and fetches them).
+Windows 10 or 11, 64-bit; it installs the VST3 plug-in where every host looks for it. Windows may say the installer is from an
+unknown publisher (it is not code-signed): click *More info*, then *Run anyway*. Uninstall it under *Settings > Apps*.
+
 Organs as one VST3 instrument for Windows 11, with drawbars for two manuals and pedals, percussion, vibrato and chorus, overdrive and a rotary
 speaker. A fork of [setBfree](https://github.com/pantherb/setBfree), AGPL-3.0-or-later as a whole.
 
