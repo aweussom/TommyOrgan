@@ -23,7 +23,7 @@
 #include "tonegen.h"
 #include "vibrato.h"
 
-/* TommyTone: only what the tone generator asks for */
+/* TommyOrgan: only what the tone generator asks for */
 typedef struct b_instance {
 	struct b_tonegen* synth;
 	void*             midicfg;

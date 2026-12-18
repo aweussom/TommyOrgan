@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Product.cpp - TommyTone: a tonewheel organ with vibrato, percussion, overdrive and a rotary speaker
+// Product.cpp - TommyOrgan: a tonewheel organ with vibrato, percussion, overdrive and a rotary speaker
 #include <Parameters.h>
 
 namespace tw::engines
@@ -124,7 +124,7 @@ std::vector<FactoryPreset> presets()
 const Product& product()
 {
     static const Product p {
-        "TommyTone", "TOMMYTONE", "TONEWHEEL ORGAN", "91 wheels. Two rotors.",
+        "TommyTone", "TOMMYORGAN", "TONEWHEEL ORGAN", "91 wheels. Two rotors.",
         "A tonewheel organ with vibrato, percussion, overdrive and a rotary speaker. MIDI channel 1 is the upper manual, 2 the lower, "
         "3 the pedals; CC1 switches the rotary speaker, CC11 is the swell.",
         { "Sound engine: setBfree by Fredrik Kilander, Robin Gareus and Will Panther, with Ken Restivo (GPL-2.0-or-later).",

@@ -1,8 +1,8 @@
-# TommyTone
+# TommyOrgan
 
 A tonewheel organ (Hammond B-3 kind) with its effects: vibrato and chorus, overdrive
 and a rotary speaker, a fork of setBfree (2026-12-17, from `39a2106`; branch `tommy`, remote
-`upstream`). For the JJazzLab fork. The sister project is `../../elpiano/TommyTines`.
+`upstream`). For the JJazzLab fork. The sister project is `../../elpiano/TommyEPiano`.
 
 ## Where things are
 
@@ -79,7 +79,7 @@ other way.
 
 - Build, test, MIDI: `README.md`. The shell's rules: `../../common/CLAUDE.md`.
 - `engine/src`, `engine/b_whirl`, `engine/b_overdrive` are setBfree's. Our changes are marked
-  `TommyTone`: prints removed from the overdrive (audio thread), file parsers removed, one setter added.
+  `TommyOrgan`: prints removed from the overdrive (audio thread), file parsers removed, one setter added.
   `engine/glue.c` stands in for its MIDI, programme and state code.
 - **The sample rate is one global of the process,** so the engine always runs at 48 kHz and the
   shell resamples. Do not set it per instance.
@@ -89,7 +89,7 @@ other way.
 
 ## The licence wall
 
-With a fork, TommyTone takes its upstream's licence and may use the neighbours' code
+With a fork, TommyOrgan takes its upstream's licence and may use the neighbours' code
 where the licences fit (setBfree's GPL-2.0-or-later goes into GPL-3 or AGPL-3 work).
 The rest of this section holds for anything meant to stay MIT, such as the shared user
 interface.
@@ -156,7 +156,7 @@ Its effects, and where they fall short:
   and the one most worth doing better,** from the two papers themselves.
 - **Reverb** is a small Schroeder design. The shell has its own reverb; setBfree's is out.
 
-## What makes this easier than TommyTines
+## What makes this easier than TommyEPiano
 
 The tone generator is sums of fixed sine-like waves: no fitting to recordings is needed
 to get the notes right. What decides whether it sounds like a Hammond is the order of

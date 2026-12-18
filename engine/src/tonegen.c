@@ -2499,7 +2499,7 @@ initEnvelopes (struct b_tonegen* t)
  * @param bus      The bus (0--26) for which the drawbar is set.
  * @param setting  The position setting (0--8) of the drawbar.
  */
-void /* TommyTone: not static */
+void /* TommyOrgan: not static */
 setDrawBar (struct b_tonegen* t, int bus, unsigned int setting)
 {
 	assert ((0 <= bus) && (bus < NOF_BUSES));

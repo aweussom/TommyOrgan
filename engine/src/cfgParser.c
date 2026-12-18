@@ -43,7 +43,7 @@
 #include <ctype.h>
 #include "global_inst.h" /* LOCALEGUARD */
 
-/* TommyTone: only the readers of one parameter are left. Nothing reads files or a command line here. */
+/* TommyOrgan: only the readers of one parameter are left. Nothing reads files or a command line here. */
 
 
 void

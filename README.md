@@ -1,4 +1,4 @@
-# TommyTone
+# TommyOrgan
 
 Organs as one VST3 instrument for Windows 11, with drawbars for two manuals and pedals, percussion, vibrato and chorus, overdrive and a rotary
 speaker. A fork of [setBfree](https://github.com/pantherb/setBfree), AGPL-3.0-or-later as a whole.
@@ -12,7 +12,7 @@ separate times for speeding up and slowing down, and the cabinet's own valve amp
 
 ## Installing
 
-The plug-in is the folder `TommyTone.vst3` (7 MB), with everything inside: no runtime, sample library or other file is needed.
+The plug-in is the folder `TommyOrgan.vst3` (7 MB), with everything inside: no runtime, sample library or other file is needed.
 `build.ps1 <folder> -Install` copies it to `%LOCALAPPDATA%\Programs\Common\VST3`. For another PC, copy the whole folder to the same place there,
 not only the file of the same name inside it.
 
@@ -43,7 +43,7 @@ The folder belongs in `instruments/organ/`, beside `instruments/common`, which h
 `common/README.md` lists:
 
 ```
-pwsh -File common\build.ps1 organ\TommyTone -Test
+pwsh -File common\build.ps1 organ\TommyOrgan -Test
 ```
 
 The rotary speaker is TommyLeslie's code, so `instruments/effects/TommyLeslie` must be there too. `engine/organ_engine.cpp` joins setBfree's code

@@ -52,7 +52,7 @@ void fctl_biased_gfb (void* d, float u);
 /** ovt_biased: Fat control */
 void fctl_biased_fat (void* d, float u);
 
-void tommySetPreampGains (void* pa, float input, float output); /* TommyTone */
+void tommySetPreampGains (void* pa, float input, float output); /* TommyOrgan */
 void fsetInputGain (void* d, float u);
 void fsetOutputGain (void* d, float u);
 

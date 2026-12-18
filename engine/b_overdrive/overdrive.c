@@ -553,7 +553,7 @@ void setInputGain (void *pa, unsigned char uc) {
   pp->inputGain = 0.001 + ((10 - 0.001) * (((float) uc) / 127.0));
 }
 
-/* TommyTone: the gains as they are, finer than a MIDI value */
+/* TommyOrgan: the gains as they are, finer than a MIDI value */
 void tommySetPreampGains (void *pa, float input, float output) {
   struct b_preamp *pp = (struct b_preamp *) pa;
   pp->inputGain = input;

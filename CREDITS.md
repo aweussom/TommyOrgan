@@ -1,6 +1,6 @@
-# TommyTone: credits and licences
+# TommyOrgan: credits and licences
 
-TommyTone as a whole is under the GNU Affero General Public License, version 3 or later (`LICENSE`): the rotary speaker's code asks for it. setBfree's own files
+TommyOrgan as a whole is under the GNU Affero General Public License, version 3 or later (`LICENSE`): the rotary speaker's code asks for it. setBfree's own files
 remain GPL-2.0-or-later (`COPYING`).
 
 Sound engine: [setBfree](https://github.com/pantherb/setBfree) by Fredrik Kilander, Robin Gareus and Will Panther, with Ken Restivo
