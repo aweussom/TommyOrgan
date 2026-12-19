@@ -104,7 +104,7 @@ std::vector<FactoryPreset> presets()
         registration ("Soul", "888800000", "008800000", 8, 5, { { "rotary_drive", 60 }, { "vibrato_upper", 0 }, { "drive_on", on }, { "drive_amount", 25 } }),
         registration ("Theatre", "808808008", "006604000", 8, 5, { { "rotary_model", full }, { "rotary_amp", 0 }, { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v3 } }, "restored"),
         registration ("Church, no rotor", "006876540", "004543220", 8, 6, { { "vibrato_upper", 0 }, { "rotary_on", 0 }, { "key_click", 10 }, { "reverb_on", on }, { "reverb_mix", 35 } }, "restored"),
-        // 2026-12-17: after the organ voices the Genos styles use most; the drawbars are our reading of the names, not measured
+        // 2026-12-17: after the organ voices the arranger styles use most; the drawbars are our reading of the names, not measured
         registration ("All Bars Out", "888888888", "888888888", 8, 8, { { ids::volume, 2 }, { "vibrato_upper", 0 } }),
         registration ("Whiter Bars", "688600000", "668600000", 8, 5, { { "vibrato_upper", 0 }, { "percussion_on", on }, { "percussion_harmonic", second }, { "percussion_volume", soft } }),
         registration ("Curved Bars", "886545688", "886540000", 8, 5, { { "vibrato_upper", 0 } }),

@@ -15,7 +15,7 @@ speaker. A fork of [setBfree](https://github.com/pantherb/setBfree), AGPL-3.0-or
 **The rotary speaker is part of every preset:** on or off, model (LazyWheel with a tight bass, setBfree with all of it, Calf milder), speed,
 separate times for speeding up and slowing down, and the cabinet's own valve amplifier. TommyLeslie is the same speaker as an effect.
 
-**What it is for.** It was made for playing along with Yamaha arranger styles (Genos, and older Tyros and PSR styles) in a fork of
+**What it is for.** It was made for playing along with the styles of the most famous arranger keyboard (and of its older siblings) in a fork of
 [JJazzLab](https://github.com/jjazzboss/JJazzLab): presets after the organ voices those styles use most, and the modulation wheel switching the rotor
 slow and fast. It is an ordinary VST3 plug-in, though, and plays in any host, for anything.
 

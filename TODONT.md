@@ -34,6 +34,6 @@ styles that send CC1 on an organ mostly sweep it through all values. Stop is on 
 ## CC1 as every speed between slow and fast
 
 **Verdict: built, tested and taken out the same day** (2026-12-17; the user: "keep it simple"). It worked, but no style needs it. The styles' sweeps of about
-1 s looked like a ramp drawn by hand; measured by the other session on two Genos voices (ClassicBars JS, JazzRotary JS; C4, 13 steps), CC1 does not change
+1 s looked like a ramp drawn by hand; measured by the other session on two of the arranger keyboard's voices (ClassicBars JS, JazzRotary JS; C4, 13 steps), CC1 does not change
 the rotor's speed there. It fades from a slow recording to a fast one: all slow up to 32, all fast from about 96. Switching at 64, with the rotor's own
 run-up, does what that fade hides. The code is in the history (`81db7e2`).
