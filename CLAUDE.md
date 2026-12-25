@@ -138,6 +138,10 @@ How setBfree builds the organ `[OBSERVED 2026-12-17, src/tonegen.c]`:
 - **Percussion** is a decaying copy of one bus (second or third harmonic), triggered
   only when no upper key was held, fast or slow, normal or soft, and it lowers the
   drawbar level when on.
+  Its length is NOT `percFastDecaySeconds` and `percSlowDecaySeconds` (1.0 and 4.0): those take effect only through
+  their setters, which nothing calls, in setBfree too without a config file. The constants in use are 0.9995 and 0.9999
+  a sample: measured on the plug-in 2026-12-25, Fast falls 208 dB a second and Slow 42 (to -60 dB in 0.29 s and 1.4 s).
+  Alone, with the drawbars at 0, it is -38 to -45 dB RMS in its first 100 ms, where one drawbar at 8 is -32 dB.
 - **Key compression:** the more keys down, the lower each one.
 - **Mixdown:** three buffers (plain, through vibrato, percussion), then the swell pedal.
 
