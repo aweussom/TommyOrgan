@@ -38,6 +38,9 @@ not only the file of the same name inside it.
 
 Channels and CC1 are the same as in IK's B-3X, so a song made for it plays here unchanged.
 
+**Percussion Trigger** (in the Percussion module): *First* is the instrument, where only the first note of a bound run strikes the
+percussion. *Each* strikes it on every new note, as arranger keyboards and newer organs can; notes still held sound it again too.
+
 Every control can be learned to a MIDI controller: right-click it. The panel has presets, reverb and an effect chain.
 
 **Factory presets (23), with their MIDI program numbers from 0:** 0 Ballad, 1 Jazz Trio, 2 Jazz Comping, 3 Gospel Shout, 4 Gospel Soft, 5 Rock, 6 Rock Full, 7 Pop Pad, 8 Reggae Bubble, 9 Soul, 10 Theatre, 11 Church (no rotor), 12 All Bars Out, 13 Whiter Bars, 14 Curved Bars, 15 Jazz Percussion, 16 Combo Vox, 17 Combo Vox Vibrato, 18 Combo Farfisa, 19 Organ A Go Go, 20 Theatre Tibia, 21 Theatre Full, 22 Theatre Soft.

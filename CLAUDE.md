@@ -79,7 +79,7 @@ other way.
 
 - Build, test, MIDI: `README.md`. The shell's rules: `../../common/CLAUDE.md`.
 - `engine/src`, `engine/b_whirl`, `engine/b_overdrive` are setBfree's. Our changes are marked
-  `TommyOrgan`: prints removed from the overdrive (audio thread), file parsers removed, one setter added.
+  `TommyOrgan`: prints removed from the overdrive (audio thread), file parsers removed, two setters added (the second, 2026-12-25: the percussion struck by every key).
   `engine/glue.c` stands in for its MIDI, programme and state code.
 - **The sample rate is one global of the process,** so the engine always runs at 48 kHz and the
   shell resamples. Do not set it per instance.

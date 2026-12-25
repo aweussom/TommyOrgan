@@ -24,6 +24,15 @@ The engine needs only a table of named functions: `engine/glue.c`.
 **Verdict: no** (the user, 2026-12-17): the Leslie is an important part of the presets. The models and the cabinet's amplifier are in TommyOrgan, set per
 preset; TommyLeslie stays for everything else. One copy of the code, in TommyLeslie's folder.
 
+## An envelope per key for the percussion
+
+**Verdict: no** (2026-12-25). The control "Percussion Trigger" has First, as on the instrument, and Each, where every new key
+strikes the percussion: arranger keyboards do that, and so do newer organs (Hammond's "Touch" off, Nord's "Poly"). A true
+polyphonic percussion would give each key its own envelope. setBfree has one envelope for the whole manual and the wheels are
+shared between keys, so that is a rewrite of the percussion path. Each therefore starts the one envelope again, and keys still
+held sound the percussion again too. Not listened to yet; take it up only if the user's ears object to that.
+Also not done: percussion on the 2' (the instrument has 4' and 2 2/3' only) and more than two decay times.
+
 Build and shell: `../../common/TODONT.md`.
 
 ## CC1 as on and off for the rotary speaker

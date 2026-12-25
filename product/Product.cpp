@@ -68,6 +68,8 @@ std::vector<Control> controls()
         knob ("rotary_drive", "Rotary Amp Drive", "Amp Drive", "How hard the cabinet's valve amplifier is driven. The loudness stays.", 0, 100, 50, "%"),
         knob ("rotary_up", "Rotary Speed Up Time", "Speed Up", "How long the rotors take to a faster speed, against the cabinet's own. The horn is always quicker than the drum.", 25, 400, 100, "%"),
         knob ("rotary_down", "Rotary Slow Down Time", "Slow Down", "How long the rotors take to a slower speed or to a stop, against the cabinet's own.", 25, 400, 100, "%"),
+        // 2026-12-25, new ones go here at the end: arranger keyboards strike the percussion on every note, and so can newer organs
+        choice ("percussion_trigger", "Percussion Trigger", "Trigger", "First: only the first note of a bound run strikes the percussion, as on the instrument. Each: every new note strikes it, and notes still held sound it again.", { "First", "Each" }, 0),
     };
 }
 
@@ -158,7 +160,7 @@ const Product& product()
         controls(),
         {
             { "Percussion", "percussion_harmonic", "Harmonic", "", "percussion_on", false,
-                { { "percussion_harmonic", "Harmonic" }, { "percussion_decay", "Decay" }, { "percussion_volume", "Volume" } } },
+                { { "percussion_harmonic", "Harmonic" }, { "percussion_decay", "Decay" }, { "percussion_volume", "Volume" }, { "percussion_trigger", "Trigger" } } },
             { "Vibrato", "vibrato_mode", "Mode", "", nullptr, false,
                 { { "vibrato_upper", "Upper" }, { "vibrato_lower", "Lower" }, { "vibrato_mode", "Mode" } } },
             { "Contacts", "key_click", "Click", "", nullptr, false, { { "key_click", "Click" } } },

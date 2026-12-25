@@ -25,6 +25,7 @@ void setPercussionEnabled (struct b_tonegen* t, int isEnabled);
 void setPercussionFast (struct b_tonegen* t, int isFast);
 void setPercussionVolume (struct b_tonegen* t, int isSoft);
 void setPercussionFirst (struct b_tonegen* t, int isFirst);
+void setPercussionEachKey (struct b_tonegen* t, int isEach);
 void setEnvAttackClickLevel (struct b_tonegen* t, double u);
 void setEnvReleaseClickLevel (struct b_tonegen* t, double u);
 void callMIDIControlFunction (void* m, const char* cfname, unsigned char val);
@@ -227,6 +228,7 @@ namespace
                 { "percussion_harmonic", [] (E& e, int, float v) { setPercussionFirst (e.tone_, v < 0.5f); } },
                 { "percussion_decay", [] (E& e, int, float v) { setPercussionFast (e.tone_, v < 0.5f); } },
                 { "percussion_volume", [] (E& e, int, float v) { setPercussionVolume (e.tone_, v > 0.5f); } },
+                { "percussion_trigger", [] (E& e, int, float v) { setPercussionEachKey (e.tone_, v > 0.5f); } },
                 { "vibrato_upper", [] (E& e, int, float v) { setVibratoUpper (e.tone_, v > 0.5f); } },
                 { "vibrato_lower", [] (E& e, int, float v) { setVibratoLower (e.tone_, v > 0.5f); } },
                 { "vibrato_mode", [] (E& e, int, float v) { callMIDIControlFunction (e.functions_, "vibrato.knob", (unsigned char) (23 * std::lround (v))); } },

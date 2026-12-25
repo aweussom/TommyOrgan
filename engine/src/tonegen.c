@@ -1630,6 +1630,16 @@ setPercussionVolume (struct b_tonegen* t, int isSoft)
 }
 
 /**
+ * TommyOrgan: whether every new upper key strikes the percussion (true), or only the
+ * first key after all were released, as on the instrument (false).
+ */
+void
+setPercussionEachKey (struct b_tonegen* t, int isEach)
+{
+	t->percEachKey = isEach;
+}
+
+/**
  * Selects first or second choice of percussion tone tap.
  */
 void
@@ -2780,6 +2790,7 @@ initToneGenerator (struct b_tonegen* t, void* m)
 
 	/* init global variables */
 	t->percIsSoft = t->percIsFast = 0;
+	t->percEachKey = 0; /* TommyOrgan */
 	t->percEnvGain                = 0;
 	for (i = 0; i < NOF_BUSES; ++i) {
 		int j;
@@ -2992,6 +3003,11 @@ oscKeyOn (struct b_tonegen* t, unsigned char keyNumber, unsigned char realKey)
 	/* Track upper manual for percussion trigger */
 	if (keyNumber < 64) {
 		t->upperKeyCount++;
+		/* TommyOrgan: "Each" strikes the percussion on every new key. The percussion has one envelope for
+		 * the whole manual, so keys still held sound it again too. */
+		if (t->percEachKey) {
+			t->percEnvGain = t->percEnvGainReset;
+		}
 	}
 #ifdef KEYCOMPRESSION
 	t->keyDownCount++;

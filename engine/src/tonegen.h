@@ -338,6 +338,7 @@ struct b_tonegen {
 
 	int percIsSoft; /**< Runtime toggle */
 	int percIsFast; /**< Runtime toggle */
+	int percEachKey; /**< TommyOrgan: every new upper key strikes the percussion again, not only the first of a bound run */
 
 	double percFastDecaySeconds; /**< Config parameter */
 	double percSlowDecaySeconds; /**< Config parameter */
@@ -553,6 +554,7 @@ extern void setPercussionEnabled (struct b_tonegen* t, int isEnabled);
 extern void setPercussionVolume (struct b_tonegen* t, int isSoft);
 extern void setPercussionFast (struct b_tonegen* t, int isFast);
 extern void setPercussionFirst (struct b_tonegen* t, int isFirst);
+extern void setPercussionEachKey (struct b_tonegen* t, int isEach); /* TommyOrgan */
 extern void setNormalPercussionPercent (struct b_tonegen* t, int percent);
 extern void setSoftPercussionPercent (struct b_tonegen* t, int percent);
 extern void setFastPercussionDecay (struct b_tonegen* t, double seconds);

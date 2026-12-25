@@ -157,6 +157,32 @@ TEST_CASE ("Percussion strikes once and dies away, the next legato note has none
     CHECK (legato.rms < 0.2 * first.rms);
 }
 
+TEST_CASE ("With the trigger on Each, the next legato note strikes the percussion too", "[organ]")
+{
+    PluginProcessor plugin;
+    start (plugin, 48000.0);
+    REQUIRE (waitForInstrument (plugin));
+    clearDrawbars (plugin);
+    setParam (plugin, "rotary_on", 0.0f);
+    setParam (plugin, "vibrato_upper", 0.0f);
+    setParam (plugin, "percussion_on", 1.0f);
+    setParam (plugin, "percussion_volume", 0.0f);
+    setParam (plugin, "percussion_trigger", 1.0f);
+    render (plugin, 0.1, {});
+    const auto first = render (plugin, 0.1, { { 0.0, juce::MidiMessage::noteOn (1, 60, juce::uint8 (100)) } });
+    render (plugin, 1.5, {});
+    const auto later = render (plugin, 0.1, {});
+    const auto legato = render (plugin, 0.1, { { 0.0, juce::MidiMessage::noteOn (1, 64, juce::uint8 (100)) } });
+    CHECK (first.rms > 0.003);
+    CHECK (later.rms < 0.1 * first.rms);
+    CHECK (legato.rms > 0.7 * first.rms); // two keys now sound it: at least as strong as the first strike, less what the first has lost
+    // and back on First it is the instrument again
+    setParam (plugin, "percussion_trigger", 0.0f);
+    render (plugin, 1.5, {});
+    const auto third = render (plugin, 0.1, { { 0.0, juce::MidiMessage::noteOn (1, 67, juce::uint8 (100)) } });
+    CHECK (third.rms < 0.2 * first.rms);
+}
+
 TEST_CASE ("Levels of the registrations and of the overdrive", "[.levels]")
 {
     PluginProcessor plugin;
