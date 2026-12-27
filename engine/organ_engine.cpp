@@ -277,5 +277,12 @@ namespace
     };
 } // namespace
 
-std::unique_ptr<SoundEngine> createOrganEngine (const Setup& setup, std::string*) { return std::make_unique<OrganEngine> (setup); }
+std::unique_ptr<SoundEngine> createPipeEngine (const Setup& setup); // pipe_engine.cpp
+
+std::unique_ptr<SoundEngine> createOrganEngine (const Setup& setup, std::string*)
+{
+    if (setup.preset.rfind ("pipe_", 0) == 0)
+        return createPipeEngine (setup);
+    return std::make_unique<OrganEngine> (setup);
+}
 } // namespace tw::engines

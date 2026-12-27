@@ -8,7 +8,7 @@ include(../../common/cmake/TommyInstrument.cmake)
 set(LESLIE "${CMAKE_CURRENT_SOURCE_DIR}/../../effects/TommyLeslie")
 
 add_library(organ STATIC engine/src/tonegen.c engine/src/vibrato.c engine/src/cfgParser.c "${LESLIE}/engine/whirl.c" "${LESLIE}/engine/eqcomp.c"
-  engine/b_overdrive/overdrive.c engine/b_overdrive/filterTools.c engine/glue.c engine/organ_engine.cpp)
+  engine/b_overdrive/overdrive.c engine/b_overdrive/filterTools.c engine/glue.c engine/organ_engine.cpp engine/pipe_engine.cpp)
 target_include_directories(organ PRIVATE engine engine/src engine/b_overdrive engine/compat "${LESLIE}/source" "${LESLIE}/engine")
 target_compile_features(organ PRIVATE c_std_11)
 tommy_engine_options(organ)

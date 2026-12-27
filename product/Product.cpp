@@ -119,6 +119,12 @@ std::vector<FactoryPreset> presets()
         registration ("Theatre Tibia", "608600000", "008400000", 8, 4, { { "rotary_model", full }, { "rotary_amp", 0 }, { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v3 }, { "rotary_speed", fast }, { "key_click", 0 }, { "reverb_on", on }, { "reverb_mix", 25 } }, "theatre"),
         registration ("Theatre Full", "808806406", "008804000", 8, 6, { { "rotary_model", full }, { "rotary_amp", 0 }, { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v3 }, { "rotary_speed", fast }, { "key_click", 0 }, { "reverb_on", on }, { "reverb_mix", 25 } }, "theatre"),
         registration ("Theatre Soft", "004600000", "006400000", 6, 2, { { "rotary_model", full }, { "rotary_amp", 0 }, { ids::volume, 4 }, { "vibrato_upper", on }, { "vibrato_lower", on }, { "vibrato_mode", v3 }, { "rotary_speed", fast }, { "key_click", 0 }, { "reverb_on", on }, { "reverb_mix", 30 } }, "theatre"),
+        // 2026-12-27: the church organ, from 23
+        registration ("Church Flutes 8 4", "008600000", "008400000", 8, 5, { { "vibrato_upper", 0 }, { "rotary_on", 0 }, { "reverb_on", on }, { "reverb_mix", 40 } }, "pipe_flute"),
+        registration ("Church Soft, Tremulant", "008400000", "006000000", 6, 0, { { "vibrato_upper", on }, { "rotary_on", 0 }, { "reverb_on", on }, { "reverb_mix", 45 } }, "pipe_flute"),
+        registration ("Church Cornet", "008868600", "008600000", 8, 5, { { ids::volume, -3 }, { "vibrato_upper", 0 }, { "rotary_on", 0 }, { "reverb_on", on }, { "reverb_mix", 40 } }, "pipe_flute"),
+        registration ("Church Principals", "008806000", "008600000", 8, 6, { { ids::volume, -2 }, { "vibrato_upper", 0 }, { "rotary_on", 0 }, { "reverb_on", on }, { "reverb_mix", 40 } }, "pipe_principal"),
+        registration ("Church Plenum", "808808007", "008806005", 8, 8, { { ids::volume, -6 }, { "vibrato_upper", 0 }, { "rotary_on", 0 }, { "reverb_on", on }, { "reverb_mix", 40 } }, "pipe_principal"),
     };
 }
 } // namespace
@@ -148,6 +154,10 @@ const Product& product()
             { "THEATRE ORGAN", "THEATRE ORGAN", "Round flutes in a deep tremulant.", "MODELLED", "Oscillators and rotors",
                 { { "UPPER MANUAL", { "upper_16", "upper_513", "upper_8", "upper_4", "upper_223", "upper_2", "upper_135", "upper_113", "upper_1" } },
                     { "LOWER MANUAL", { "lower_16", "lower_513", "lower_8", "lower_4", "lower_223", "lower_2", "lower_135", "lower_113", "lower_1" } },
+                    { "PEDALS", { "pedal_16", "pedal_8" } } } },
+            { "PIPE ORGAN", "PIPE ORGAN", "A church organ: every stop a rank of pipes. Vibrato Upper is the tremulant.", "MODELLED", "One oscillator per pipe",
+                { { "UPPER MANUAL", { "upper_16", "upper_513", "upper_8", "upper_4", "upper_223", "upper_2", "upper_135", "upper_113", "upper_1" } },
+                    { "LOWER MANUAL", { "lower_16", "lower_513", "lower_8", "lower_4", "lower_223", "lower_2", "lower_135", "lower_113", "lower_1" } },
                     { "PEDALS", { "pedal_16", "pedal_8" } } } } },
         {
             { 0, "tonewheel", "Tonewheel Organ", -6.0f, 0.0f },
@@ -156,6 +166,8 @@ const Product& product()
             { 1, "combo_vox", "Combo Organ V", -1.0f, 0.0f },
             { 1, "combo_farfisa", "Combo Organ F", 1.0f, 0.0f },
             { 2, "theatre", "Theatre Organ", -4.0f, 0.0f },
+            { 3, "pipe_flute", "Church Flutes", 5.0f, 0.0f },
+            { 3, "pipe_principal", "Church Principals", 6.0f, 0.0f },
         },
         controls(),
         {

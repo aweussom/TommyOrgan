@@ -9,6 +9,8 @@ Organs as one VST3 instrument for Windows 11, with drawbars for two manuals and 
 speaker. A fork of [setBfree](https://github.com/pantherb/setBfree), AGPL-3.0-or-later as a whole.
 
 - **Tonewheel Organ**, 91 wheels, also as **Restored** and **Worn**.
+- **Church Flutes** and **Church Principals**, a pipe organ with one oscillator per pipe: the drawbars are its stops (the 1' of the principals is a
+  mixture), the upper manual's vibrato switch is the tremulant; no rotary speaker, percussion, click or overdrive.
 - **Combo Organ V** and **Combo Organ F**, in the manner of Vox and Farfisa, and a **Theatre Organ**. They use the same keys and drawbars; their sound
   is an approximation, not measured on an instrument.
 
@@ -43,7 +45,7 @@ percussion. *Each* strikes it on every new note, as arranger keyboards and newer
 
 Every control can be learned to a MIDI controller: right-click it. The panel has presets, reverb and an effect chain.
 
-**Factory presets (23), with their MIDI program numbers from 0:** 0 Ballad, 1 Jazz Trio, 2 Jazz Comping, 3 Gospel Shout, 4 Gospel Soft, 5 Rock, 6 Rock Full, 7 Pop Pad, 8 Reggae Bubble, 9 Soul, 10 Theatre, 11 Church (no rotor), 12 All Bars Out, 13 Whiter Bars, 14 Curved Bars, 15 Jazz Percussion, 16 Combo Vox, 17 Combo Vox Vibrato, 18 Combo Farfisa, 19 Organ A Go Go, 20 Theatre Tibia, 21 Theatre Full, 22 Theatre Soft.
+**Factory presets (28), with their MIDI program numbers from 0:** 0 Ballad, 1 Jazz Trio, 2 Jazz Comping, 3 Gospel Shout, 4 Gospel Soft, 5 Rock, 6 Rock Full, 7 Pop Pad, 8 Reggae Bubble, 9 Soul, 10 Theatre, 11 Church (no rotor), 12 All Bars Out, 13 Whiter Bars, 14 Curved Bars, 15 Jazz Percussion, 16 Combo Vox, 17 Combo Vox Vibrato, 18 Combo Farfisa, 19 Organ A Go Go, 20 Theatre Tibia, 21 Theatre Full, 22 Theatre Soft, 23 Church Flutes 8 4, 24 Church Soft (tremulant), 25 Church Cornet, 26 Church Principals, 27 Church Plenum.
 
 A program change loads one only when the parameter **MIDI Program Change** is on. It is off from the start and is found in the host's parameter list.
 

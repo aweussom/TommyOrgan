@@ -258,6 +258,37 @@ TEST_CASE ("The combo organs have overtones of their own, the tonewheels do not"
     CHECK (theatre[2] - theatre[0] < -18.0);
 }
 
+TEST_CASE ("The church organ: every preset sounds, stays in range and falls silent after the keys", "[organ][pipe]")
+{
+    for (int number = 23; number <= 27; ++number)
+    {
+        PluginProcessor p;
+        start (p, 48000.0);
+        p.presets().loadFactory (number);
+        REQUIRE (waitForInstrument (p));
+        setParam (p, "reverb_on", 0.0f);
+        render (p, 0.3, {});
+        std::vector<Event> events;
+        for (const int note : { 48, 60, 64, 67 })
+            events.push_back ({ 0.0, juce::MidiMessage::noteOn (1, note, juce::uint8 (90)) });
+        const auto held = render (p, 1.0, events);
+        float peak = 0;
+        for (const float x : held.left)
+            peak = std::max (peak, std::abs (x));
+        INFO ("preset " << number << ", peak " << peak);
+        WARN ("preset " << number << " peak " << juce::Decibels::gainToDecibels (peak) << " dB");
+        CHECK (peak > 0.03f);
+        CHECK (peak < 0.9f);
+        std::vector<Event> off;
+        for (const int note : { 48, 60, 64, 67 })
+            off.push_back ({ 0.0, juce::MidiMessage::noteOff (1, note) });
+        render (p, 1.0, off);
+        const auto after = render (p, 0.2, {});
+        for (const float x : after.left)
+            REQUIRE (std::abs (x) < 0.001f);
+    }
+}
+
 TEST_CASE ("The models of the rotary speaker: equally loud, changed without a click, switched off it is dry", "[organ]")
 {
     PluginProcessor plugin;
