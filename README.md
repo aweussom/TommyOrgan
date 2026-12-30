@@ -1,7 +1,7 @@
-# TommyOrgan
+# Worgan
 
-**[Download TommyOrgan for Windows (TommyOrgan-Setup.exe, 5 MB)](https://github.com/aweussom/TommyOrgan/releases/latest/download/TommyOrgan-Setup.exe)**,
-or [all the Tommy instruments at once](https://github.com/aweussom/TommyCommon/releases/latest/download/TommyInstruments-Setup.exe) (a small installer that lets you tick the ones you want and fetches them).
+**[Download Worgan for Windows (TommyOrgan-Setup.exe, 5 MB)](https://github.com/aweussom/Worgan/releases/latest/download/TommyOrgan-Setup.exe)**,
+or [all the W instruments at once](https://github.com/aweussom/Wcommon/releases/latest/download/TommyInstruments-Setup.exe) (a small installer that lets you tick the ones you want and fetches them).
 Windows 10 or 11, 64-bit; it installs the VST3 plug-in where every host looks for it. Windows may say the installer is from an
 unknown publisher (it is not code-signed): click *More info*, then *Run anyway*. Uninstall it under *Settings > Apps*.
 
@@ -15,7 +15,7 @@ speaker. A fork of [setBfree](https://github.com/pantherb/setBfree), AGPL-3.0-or
   is an approximation, not measured on an instrument.
 
 **The rotary speaker is part of every preset:** on or off, model (LazyWheel with a tight bass, setBfree with all of it, Calf milder), speed,
-separate times for speeding up and slowing down, and the cabinet's own valve amplifier. TommyLeslie is the same speaker as an effect.
+separate times for speeding up and slowing down, and the cabinet's own valve amplifier. Wleslie is the same speaker as an effect.
 
 **What it is for.** It was made for playing along with the styles of the most famous arranger keyboard (and of its older siblings) in a fork of
 [JJazzLab](https://github.com/jjazzboss/JJazzLab): presets after the organ voices those styles use most, and the modulation wheel switching the rotor
@@ -60,7 +60,7 @@ The folder belongs in `instruments/organ/`, beside `instruments/common`, which h
 pwsh -File common\build.ps1 organ\TommyOrgan -Test
 ```
 
-The rotary speaker is TommyLeslie's code, so `instruments/effects/TommyLeslie` must be there too. `engine/organ_engine.cpp` joins setBfree's code
+The rotary speaker is Wleslie's code, so `instruments/effects/TommyLeslie` must be there too. `engine/organ_engine.cpp` joins setBfree's code
 to the shell; `product/Product.cpp` is the panel and the registrations.
 
 Open work: `TODO.md`. Tried and dropped: `TODONT.md`. Credits: `CREDITS.md`.

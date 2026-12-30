@@ -132,7 +132,7 @@ std::vector<FactoryPreset> presets()
 const Product& product()
 {
     static const Product p {
-        "TommyTone", "TOMMYORGAN", "TONEWHEEL ORGAN", "91 wheels. Two rotors.",
+        "TommyTone", "WORGAN", "TONEWHEEL ORGAN", "91 wheels. Two rotors.",
         "A tonewheel organ with vibrato, percussion, overdrive and a rotary speaker. MIDI channel 1 is the upper manual, 2 the lower, "
         "3 the pedals; CC1 switches the rotary speaker, CC11 is the swell.",
         { "Sound engine: setBfree by Fredrik Kilander, Robin Gareus and Will Panther, with Ken Restivo (GPL-2.0-or-later).",
